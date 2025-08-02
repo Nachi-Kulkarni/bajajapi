@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "total_tests": 6,
+    "successful": 6,
+    "failed": 0,
+    "average_confidence": 0.4000000000000001,
+    "average_time": 18.782239198684692
+  },
+  "detailed_results": [
+    {
+      "query": "What is the room rent limit for Plan A?",
+      "type": "room_rent_limit",
+      "answer": "The information is not available in the context.",
+      "confidence": 0.4,
+      "table_lookup": false,
+      "processing_time": 9.286150693893433,
+      "numerical_detected": true
+    },
+    {
+      "query": "How much is the sum insured for Plan B?",
+      "type": "sum_insured",
+      "answer": "The information is not available in the context.",
+      "confidence": 0.4,
+      "table_lookup": false,
+      "processing_time": 5.6576666831970215,
+      "numerical_detected": true
+    },
+    {
+      "query": "What is the premium amount for Plan C?",
+      "type": "premium",
+      "answer": "The information is not available in the context.",
+      "confidence": 0.4,
+      "table_lookup": false,
+      "processing_time": 22.223306894302368,
+      "numerical_detected": true
+    },
+    {
+      "query": "What is the deductible for Plan A?",
+      "type": "deductible",
+      "answer": "The information is not available in the context.",
+      "confidence": 0.4,
+      "table_lookup": false,
+      "processing_time": 10.601688861846924,
+      "numerical_detected": true
+    },
+    {
+      "query": "Compare the room rent limits across all plans",
+      "type": "comparison",
+      "answer": "The information about room rent limits across plans is not available in the provided context.",
+      "confidence": 0.4,
+      "table_lookup": false,
+      "processing_time": 3.759310007095337,
+      "numerical_detected": true
+    },
+    {
+      "query": "Which plan has the highest sum insured?",
+      "type": "max_plan",
+      "answer": "The information is not available in the context.",
+      "confidence": 0.4,
+      "table_lookup": false,
+      "processing_time": 61.16531205177307,
+      "numerical_detected": true
+    }
+  ]
+}

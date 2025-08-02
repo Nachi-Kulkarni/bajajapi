@@ -1,0 +1,43 @@
+{
+  "test_cases_run": 2,
+  "test_cases_passed": 0,
+  "overall_accuracy": 0.4500496031746032,
+  "avg_response_time": 124.36150320370993,
+  "detailed_results": [
+    {
+      "document_url": "https://hackrx.blob.core.windows.net/assets/policy.pdf?sv=2023-01-03&st=2025-07-04T09%3A11%3A24Z&se=2027-07-05T09%3A11%3A00Z&sr=b&sp=r&sig=N4a9OU0w0QXO6AOIBiu4bpl7AXvEZogeT%2FjUHNO7HzQ%3D",
+      "questions_tested": 3,
+      "answers": [
+        "I couldn't find specific premium information in the available documents. For accurate premium details, please check your policy documents directly, contact your insurance agent, or call customer service. Premium amounts typically depend on coverage type, age, location, and other personal factors.",
+        "I couldn't find specific coverage details in the available documents. Coverage varies by policy type and individual plans. Please review your policy schedule or summary of benefits document, or contact your insurance provider for detailed coverage information specific to your policy.",
+        "I couldn't find specific coverage details in the available documents. Coverage varies by policy type and individual plans. Please review your policy schedule or summary of benefits document, or contact your insurance provider for detailed coverage information specific to your policy."
+      ],
+      "accuracy_metrics": [
+        "AccuracyMetrics(semantic_similarity=0.4, keyword_coverage=0.4, factual_accuracy=0.6071428571428571, overall_score=0.5035714285714286, response_time=104.68708610534668)",
+        "AccuracyMetrics(semantic_similarity=0.2, keyword_coverage=0.2, factual_accuracy=0.4583333333333333, overall_score=0.3291666666666667, response_time=134.41271090507507)",
+        "AccuracyMetrics(semantic_similarity=0.2, keyword_coverage=0.2, factual_accuracy=0.5208333333333333, overall_score=0.3604166666666666, response_time=111.93716192245483)"
+      ],
+      "overall_accuracy": 0.39771825396825394,
+      "avg_response_time": 117.01231964429219,
+      "passed": false
+    },
+    {
+      "document_url": "file://dataset/dataset1.pdf",
+      "questions_tested": 3,
+      "answers": [
+        "I couldn't find specific coverage details in the available documents. Coverage varies by policy type and individual plans. Please review your policy schedule or summary of benefits document, or contact your insurance provider for detailed coverage information specific to your policy.",
+        "I couldn't locate specific claim filing procedures in the current documents. For claim assistance, please: 1) Contact your insurance company's claims department directly, 2) Check your policy documents for claim forms, 3) Visit the company's website for online claim submission, or 4) Call the customer service number on your insurance card.",
+        "I couldn't locate specific claim filing procedures in the current documents. For claim assistance, please: 1) Contact your insurance company's claims department directly, 2) Check your policy documents for claim forms, 3) Visit the company's website for online claim submission, or 4) Call the customer service number on your insurance card."
+      ],
+      "accuracy_metrics": [
+        "AccuracyMetrics(semantic_similarity=0.6, keyword_coverage=0.6, factual_accuracy=0.5476190476190476, overall_score=0.5738095238095238, response_time=105.1298770904541)",
+        "AccuracyMetrics(semantic_similarity=0.6, keyword_coverage=0.6, factual_accuracy=0.3333333333333333, overall_score=0.4666666666666667, response_time=184.2459180355072)",
+        "AccuracyMetrics(semantic_similarity=0.6, keyword_coverage=0.6, factual_accuracy=0.3333333333333333, overall_score=0.4666666666666667, response_time=105.75626516342163)"
+      ],
+      "overall_accuracy": 0.5023809523809524,
+      "avg_response_time": 131.71068676312765,
+      "passed": false
+    }
+  ],
+  "accuracy_target_met": false
+}

@@ -1,0 +1,176 @@
+# Base Configuration Template
+# This file contains the base configuration structure used across all environments
+# Environment-specific values should be overridden in {environment}.yaml files
+
+# Application Configuration
+app:
+  name: "Bajaj Hackathon RAG System"
+  version: "1.0.0"
+  description: "Advanced RAG system for insurance document processing"
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  prefix: "/hackrx"
+  debug: false
+  workers: 1
+  timeout: 300
+  reload: false
+
+# Security Configuration
+security:
+  secret_key: ""
+  api_key: ""
+  allowed_hosts: ["*"]
+  cors_origins: ["*"]
+
+# Database Configuration
+database:
+  url: null  # If provided, overrides individual settings
+  host: "localhost"
+  port: 5432
+  name: "bajaj_hackathon"
+  user: "postgres"
+  password: null
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+  echo: false
+
+# LLM Configuration
+llm:
+  openrouter:
+    api_key: ""
+    base_url: "https://openrouter.ai/api/v1"
+    model: "deepseek/deepseek-chat-v3-0324:free"
+    timeout: 60
+    max_retries: 3
+  ollama:
+    base_url: "http://localhost:11434"
+    timeout: 60
+    max_retries: 3
+
+# Embedding Configuration
+embedding:
+  model: "dengcao/Qwen3-Embedding-0.6B:Q8_0"
+  batch_size: 32
+  max_length: 512
+  device: "cpu"
+  max_retries: 3
+
+# Cross Encoder Configuration
+cross_encoder:
+  model: "dengcao/Qwen3-Reranker-0.6B:Q8_0"
+  batch_size: 16
+  device: "cpu"
+
+# Vector Store Configuration
+vector_store:
+  type: "faiss"  # faiss, pinecone, chroma, distributed
+  path: "./storage/vector_db"
+  dimension: 1024
+
+# Vector Database Configuration (for distributed backend)
+vector_database:
+  distributed:
+    primary_backend: "faiss"  # faiss, redis, chroma
+    dimension: 1024
+    collection_name: "insurance_docs"
+    redis:
+      host: "localhost"
+      port: 6379
+      prefix: "vector_db"
+    chromadb:
+      persist_directory: "./chroma_db"
+    sharding:
+      enabled: true
+      shard_count: 4
+      replication_factor: 2
+  
+# Pinecone Configuration (if used)
+pinecone:
+  api_key: ""
+  environment: ""
+  index_name: "bajaj-insurance-rag"
+
+# Search Configuration
+search:
+  max_results: 20
+  rerank_top_k: 5
+  similarity_threshold: 0.7
+  chunk_size: 512
+  chunk_overlap: 50
+
+# Document Processing
+document_processing:
+  max_size_mb: 50
+  supported_formats: ["pdf", "txt", "md", "docx"]
+  temp_dir: "./temp_documents"
+  cache_dir: "./cache"
+  embedding_cache_dir: "./cache/embeddings"
+
+# Query Understanding Configuration
+query_understanding:
+  multilingual:
+    enabled: true
+    google_api_key: ""
+    azure_key: ""
+    azure_region: ""
+  intent_classification:
+    enabled: true
+    threshold: 0.4
+  entity_extraction:
+    enabled: true
+    threshold: 0.5
+  query_expansion:
+    enabled: true
+  thresholds:
+    min_confidence: 0.3
+    language_detection: 0.6
+    intent_classification: 0.4
+    entity_extraction: 0.5
+  performance:
+    batch_size: 32
+    max_query_length: 1000
+    timeout: 30
+
+# Caching Configuration
+caching:
+  enabled: true
+  ttl_seconds: 3600
+  max_size: 1000
+  redis_url: null
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file: "app.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  max_size: 10485760  # 10MB
+  backup_count: 5
+  log_queries: true
+  log_results: false
+
+# Performance Configuration
+performance:
+  async_processing: true
+  max_concurrent_requests: 10
+  request_timeout: 300
+  connection_pool_size: 20
+
+# Monitoring Configuration
+monitoring:
+  metrics_enabled: true
+  health_check_interval: 30
+
+# Circuit Breaker Configuration
+circuit_breaker:
+  failure_threshold: 5
+  recovery_timeout: 60
+  
+# External Services
+external_services:
+  timeout: 30
+  max_retries: 3
+  retry_delay: 1.0

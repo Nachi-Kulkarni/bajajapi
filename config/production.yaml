@@ -1,0 +1,154 @@
+# Production Environment Configuration
+# This file contains production-specific overrides for the base configuration
+
+# API Configuration
+api:
+  debug: false
+  workers: 4
+  reload: false
+  timeout: 600
+  host: "0.0.0.0"
+
+# Security Configuration
+security:
+  allowed_hosts: ["your-domain.com", "api.your-domain.com"]
+  cors_origins: ["https://your-frontend.com"]
+
+# Database Configuration
+database:
+  url: "${DATABASE_URL:postgresql://user:pass@localhost:5432/bajaj_hackathon}"
+  pool_size: 20
+  max_overflow: 40
+  pool_timeout: 60
+  echo: false
+
+# Vector Store Configuration - Using distributed setup for production
+vector_store:
+  type: "distributed"
+  path: "./storage/vector_db"
+  dimension: 1536
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_queries: false
+  log_results: false
+  max_size: 52428800  # 50MB
+  backup_count: 10
+
+# Embedding Configuration
+embedding:
+  batch_size: 64  # Larger batch size for production
+  device: "cuda"  # Use GPU if available
+  max_length: 512
+
+# Cross Encoder Configuration
+cross_encoder:
+  batch_size: 32
+  device: "cuda"
+
+# Search Configuration
+search:
+  max_results: 20
+  rerank_top_k: 5
+  similarity_threshold: 0.7
+  chunk_size: 512
+  chunk_overlap: 50
+
+# Document Processing
+document_processing:
+  temp_dir: "./temp_documents"
+  cache_dir: "./cache"
+  max_size_mb: 50
+
+# Query Understanding Configuration
+query_understanding:
+  multilingual:
+    enabled: true
+  intent_classification:
+    enabled: true
+    threshold: 0.5  # Higher threshold for production
+  entity_extraction:
+    enabled: true
+    threshold: 0.6  # Higher threshold for production
+  query_expansion:
+    enabled: true
+  thresholds:
+    min_confidence: 0.5
+    language_detection: 0.7
+    intent_classification: 0.5
+    entity_extraction: 0.6
+  performance:
+    batch_size: 64
+    timeout: 15  # Shorter timeout for production
+
+# Caching Configuration
+caching:
+  enabled: true
+  ttl_seconds: 7200  # 2 hours
+  max_size: 5000
+  redis_url: "${REDIS_URL:redis://localhost:6379}"
+
+# Performance Configuration
+performance:
+  async_processing: true
+  max_concurrent_requests: 50
+  request_timeout: 300
+  connection_pool_size: 100
+
+# Monitoring Configuration
+monitoring:
+  metrics_enabled: true
+  health_check_interval: 30
+
+# Distributed Vector Store Configuration (for production)
+distributed_vector_store:
+  primary_backend: "redis"
+  fallback_backends: ["chromadb", "faiss"]
+  
+  sharding:
+    enabled: true
+    num_shards: 4
+    shard_strategy: "hash"
+    replication_factor: 2
+  
+  redis:
+    url: "${REDIS_URL:redis://localhost:6379}"
+    key_prefix: "vector_db:"
+    index_name: "bajaj-rag-index"
+    dimension: 1536
+    distance_metric: "COSINE"
+    algorithm: "HNSW"
+    ef_construction: 200
+    m: 16
+  
+  chromadb:
+    host: "${CHROMADB_HOST:localhost}"
+    port: "${CHROMADB_PORT:8000}"
+    collection_name: "bajaj-rag-collection"
+    distance_metric: "cosine"
+    embedding_function: "sentence-transformers"
+  
+  faiss:
+    index_type: "IVF"
+    nlist: 100
+    nprobe: 10
+    storage_path: "./storage/faiss_indices"
+    use_gpu: false
+
+# Circuit Breaker Configuration
+circuit_breaker:
+  failure_threshold: 5
+  recovery_timeout: 60
+
+# External Services Configuration
+external_services:
+  timeout: 30
+  max_retries: 3
+  retry_delay: 1.0
+  
+  health_checks:
+    enabled: true
+    interval: 30
+    timeout: 10
+    max_failures: 3

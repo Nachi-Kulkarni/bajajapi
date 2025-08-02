@@ -1,0 +1,93 @@
+# Testing Environment Configuration
+# This file contains testing-specific overrides for the base configuration
+
+# API Configuration
+api:
+  debug: false
+  workers: 1
+  reload: false
+  timeout: 60
+  port: 8001  # Different port for testing
+
+# Database Configuration - Using PostgreSQL for testing
+database:
+  url: "postgresql://test_user:test_pass@localhost:5432/bajaj_hackathon_test"
+  name: "bajaj_hackathon_test"
+  pool_size: 3
+  max_overflow: 5
+  pool_timeout: 30
+  echo: false
+
+# Vector Store Configuration
+vector_store:
+  type: "faiss"
+  path: "./test_storage/vector_db"
+  dimension: 1024
+
+# Logging Configuration
+logging:
+  level: "WARNING"
+  log_queries: false
+  log_results: false
+  file: "test.log"
+
+# Embedding Configuration
+embedding:
+  batch_size: 8  # Smaller for faster tests
+  device: "cpu"
+  max_length: 256
+
+# Cross Encoder Configuration
+cross_encoder:
+  batch_size: 4
+  device: "cpu"
+
+# Search Configuration
+search:
+  max_results: 5
+  rerank_top_k: 2
+  similarity_threshold: 0.5
+
+# Document Processing
+document_processing:
+  temp_dir: "./test_storage/temp_documents"
+  cache_dir: "./test_storage/cache"
+  max_size_mb: 10  # Smaller for tests
+
+# Query Understanding Configuration
+query_understanding:
+  multilingual:
+    enabled: false  # Simplify for tests
+  intent_classification:
+    enabled: true
+    threshold: 0.3  # Lower threshold for testing
+  entity_extraction:
+    enabled: true
+    threshold: 0.4  # Lower threshold for testing
+  query_expansion:
+    enabled: false  # Simplify for tests
+  thresholds:
+    min_confidence: 0.3
+    language_detection: 0.5
+    intent_classification: 0.3
+    entity_extraction: 0.4
+  performance:
+    batch_size: 8
+    timeout: 10  # Shorter timeout for tests
+
+# Caching Configuration - Disabled in tests for predictable results
+caching:
+  enabled: false
+  ttl_seconds: 300
+  max_size: 50
+
+# Performance Configuration
+performance:
+  async_processing: false  # Synchronous for predictable tests
+  max_concurrent_requests: 2
+  request_timeout: 30
+
+# Monitoring Configuration
+monitoring:
+  metrics_enabled: false
+  health_check_interval: 30

@@ -1,0 +1,212 @@
+# Query Understanding Pipeline Configuration
+# This configuration enables the sophisticated query understanding module
+# that was previously unused in the RAG pipeline
+
+query_understanding:
+  # Enable the advanced query understanding pipeline
+  enabled: true
+  
+  # Intent Classification Configuration
+  intent_classification:
+    enabled: true
+    model_type: "transformer"  # Options: transformer, rule_based, hybrid
+    confidence_threshold: 0.6
+    fallback_intent: "GENERAL"
+    
+    # Insurance-specific intent categories
+    supported_intents:
+      - "POLICY_INFO"      # Policy details, terms, conditions
+      - "CLAIMS"           # Claims process, settlement, reimbursement
+      - "COVERAGE"         # Coverage details, benefits, exclusions
+      - "PRICING"          # Premium, costs, discounts
+      - "CUSTOMER_SERVICE" # Support, contact information
+      - "GENERAL"          # General inquiries
+    
+    # Intent-specific boost configurations
+    intent_boosts:
+      POLICY_INFO:
+        boost_fields: ["policy_number", "policy_type", "terms_conditions"]
+        metadata_filters:
+          document_type: "policy"
+          section_type: "policy_info"
+      CLAIMS:
+        boost_fields: ["claim_process", "settlement", "reimbursement"]
+        metadata_filters:
+          document_type: "claims"
+          section_type: "claims_info"
+      COVERAGE:
+        boost_fields: ["coverage_details", "benefits", "exclusions"]
+        metadata_filters:
+          section_type: "coverage_info"
+      PRICING:
+        boost_fields: ["premium", "cost", "payment", "discount"]
+        metadata_filters:
+          section_type: "pricing_info"
+  
+  # Entity Extraction Configuration
+  entity_extraction:
+    enabled: true
+    model_type: "spacy"  # Options: spacy, transformer, rule_based
+    
+    # Insurance-specific entity types
+    entity_types:
+      - "POLICY_NUMBER"    # Policy identification numbers
+      - "AMOUNT"           # Monetary amounts, premiums
+      - "DATE"             # Policy dates, claim dates
+      - "PERSON"           # Policyholder names
+      - "ORGANIZATION"     # Insurance companies, providers
+      - "LOCATION"         # Addresses, regions
+      - "PRODUCT"          # Insurance products, plans
+    
+    # Entity normalization settings
+    normalization:
+      enabled: true
+      date_format: "YYYY-MM-DD"
+      amount_currency: "USD"
+      policy_number_pattern: "^[A-Z]{2}\d{8}$"
+  
+  # Query Expansion Configuration
+  query_expansion:
+    enabled: true
+    method: "semantic"  # Options: semantic, synonym, hybrid
+    max_expanded_terms: 5
+    expansion_threshold: 0.7
+    
+    # Insurance domain-specific expansions
+    domain_synonyms:
+      "policy": ["coverage", "plan", "contract", "agreement"]
+      "claim": ["settlement", "reimbursement", "payout", "compensation"]
+      "premium": ["cost", "price", "payment", "fee"]
+      "deductible": ["excess", "out-of-pocket", "copay"]
+      "coverage": ["protection", "benefits", "inclusions"]
+    
+    # Semantic expansion using embeddings
+    semantic_expansion:
+      model: "sentence-transformers/all-MiniLM-L6-v2"
+      similarity_threshold: 0.75
+      max_candidates: 10
+  
+  # Multilingual Support Configuration
+  multilingual:
+    enabled: true
+    
+    # Language detection
+    language_detection:
+      enabled: true
+      confidence_threshold: 0.8
+      supported_languages: ["en", "es", "fr", "de", "it", "pt"]
+    
+    # Translation settings
+    translation:
+      enabled: true
+      target_language: "en"  # Translate everything to English for processing
+      service: "google"  # Options: google, azure, aws, local
+      preserve_entities: true  # Keep entity values in original language
+    
+    # Language-specific processing
+    language_specific:
+      spanish:
+        entity_model: "es_core_news_sm"
+        stopwords_file: "spanish_stopwords.txt"
+      french:
+        entity_model: "fr_core_news_sm"
+        stopwords_file: "french_stopwords.txt"
+  
+  # Query Normalization
+  normalization:
+    enabled: true
+    
+    # Text preprocessing
+    preprocessing:
+      lowercase: true
+      remove_punctuation: false  # Keep for entity extraction
+      remove_stopwords: true
+      lemmatization: true
+      spell_correction: true
+    
+    # Insurance-specific normalization
+    domain_normalization:
+      policy_numbers:
+        standardize_format: true
+        remove_separators: true
+      amounts:
+        extract_currency: true
+        normalize_format: true
+      dates:
+        standardize_format: "YYYY-MM-DD"
+        relative_date_resolution: true  # "last month" -> actual date
+  
+  # Performance and Caching
+  performance:
+    # Cache frequently used results
+    caching:
+      enabled: true
+      cache_size: 1000
+      ttl_seconds: 3600  # 1 hour
+    
+    # Async processing for non-critical features
+    async_processing:
+      enabled: true
+      query_expansion: true
+      entity_extraction: false  # Keep synchronous for accuracy
+    
+    # Timeout settings
+    timeouts:
+      intent_classification: 2.0  # seconds
+      entity_extraction: 3.0
+      query_expansion: 1.5
+      translation: 5.0
+  
+  # Logging and Monitoring
+  logging:
+    level: "INFO"
+    log_query_understanding_results: true
+    log_performance_metrics: true
+    
+    # Detailed logging for debugging
+    debug_logging:
+      enabled: false
+      log_intermediate_steps: true
+      log_model_predictions: true
+      log_confidence_scores: true
+  
+  # Fallback Configuration
+  fallback:
+    # When query understanding fails
+    on_failure:
+      use_basic_intent: true
+      basic_intent: "GENERAL"
+      skip_entity_extraction: false
+      skip_query_expansion: false
+    
+    # Confidence thresholds for fallbacks
+    confidence_thresholds:
+      intent_classification: 0.5
+      entity_extraction: 0.6
+      language_detection: 0.7
+    
+    # Graceful degradation
+    degradation_strategy: "partial"  # Options: partial, skip, fallback
+
+# Integration with RAG Pipeline
+rag_integration:
+  # How query understanding results are used in retrieval
+  retrieval_enhancement:
+    use_expanded_query: true
+    apply_entity_filters: true
+    use_intent_based_boosting: true
+    apply_language_specific_processing: true
+  
+  # Metadata filtering based on understanding
+  metadata_filtering:
+    enabled: true
+    filter_by_intent: true
+    filter_by_entities: true
+    filter_by_language: true
+  
+  # Query rewriting for better retrieval
+  query_rewriting:
+    enabled: true
+    use_normalized_query: true
+    append_expanded_terms: true
+    max_query_length: 500  # characters
